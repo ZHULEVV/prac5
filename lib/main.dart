@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import 'di/di.dart';
 import 'pages/home/bloc/devices_bloc.dart';
 import 'routes.dart';
 import 'pages/loading_page.dart';
@@ -10,7 +11,10 @@ import 'pages/home/home_page.dart';
 import 'pages/detail_page.dart';
 import 'pages/profile_page.dart';
 
-void main() => runApp(const MyApp());
+void main() {
+  setupDI();
+  runApp(const MyApp());
+}
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -26,7 +30,7 @@ class MyApp extends StatelessWidget {
         Routes.login: (_) => const LoginPage(),
         Routes.register: (_) => const RegisterPage(),
         Routes.home: (_) => BlocProvider(
-          create: (_) => DevicesBloc()..add(const LoadDevicesEvent()),
+          create: (_) => getIt<DevicesBloc>()..add(const LoadDevicesEvent()),
           child: const HomePage(),
         ),
         Routes.detail: (_) => const DetailPage(),

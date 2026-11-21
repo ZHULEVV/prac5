@@ -1,14 +1,18 @@
-import 'package:flutter/foundation.dart' show immutable;
+import 'package:flutter/foundation.dart' show debugPrint, immutable;
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:injectable/injectable.dart';
 
-import '../../../mock/devices_data.dart';
+import '../../../data/devices_repository.dart';
 import '../../../models/device_item.dart';
 
 part 'devices_event.dart';
 part 'devices_state.dart';
 
+@injectable
 class DevicesBloc extends Bloc<DevicesEvent, DevicesState> {
-  DevicesBloc() : super(const DevicesInitial()) {
+  final DevicesRepository repository;
+
+  DevicesBloc(this.repository) : super(const DevicesInitial()) {
     on<LoadDevicesEvent>(_onLoadDevices);
   }
 
@@ -18,9 +22,10 @@ class DevicesBloc extends Bloc<DevicesEvent, DevicesState> {
   ) async {
     emit(const DevicesLoading());
     try {
-      await Future.delayed(const Duration(milliseconds: 500));
+      final devices = await repository.fetchDevices();
       emit(DevicesLoaded(devices));
     } catch (e) {
+      debugPrint('Ошибка загрузки устройств: $e');
       emit(const DevicesError('Не удалось загрузить данные'));
     }
   }

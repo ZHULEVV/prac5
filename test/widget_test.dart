@@ -1,20 +1,57 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:prac5/data/devices_repository.dart';
+import 'package:prac5/di/di.dart';
 import 'package:prac5/main.dart';
-import 'package:prac5/mock/devices_data.dart';
+import 'package:prac5/models/device_item.dart';
 import 'package:prac5/pages/detail_page.dart';
 import 'package:prac5/pages/home/bloc/devices_bloc.dart';
 import 'package:prac5/pages/home/home_page.dart';
 import 'package:prac5/routes.dart';
 
+const devices = [
+  DeviceItem(
+    id: 1,
+    title: 'Смартфон',
+    description: 'Карманное устройство для звонков, интернета и приложений',
+    image: 'assets/images/smartphone.jpg',
+    icon: Icons.smartphone,
+  ),
+  DeviceItem(
+    id: 2,
+    title: 'Ноутбук',
+    description: 'Портативный компьютер для работы и учёбы',
+    image: 'assets/images/laptop.jpeg',
+    icon: Icons.laptop,
+  ),
+];
+
+class FakeDevicesRepository implements DevicesRepository {
+  @override
+  Future<List<DeviceItem>> fetchDevices() async {
+    await Future.delayed(const Duration(milliseconds: 500));
+    return devices;
+  }
+}
+
 class TestDevicesBloc extends DevicesBloc {
+  TestDevicesBloc() : super(FakeDevicesRepository());
+
   void show(DevicesState state) => emit(state);
 }
 
 void main() {
+  setUp(() {
+    setupDI();
+    getIt.unregister<DevicesRepository>();
+    getIt.registerLazySingleton<DevicesRepository>(FakeDevicesRepository.new);
+  });
+
+  tearDown(() => getIt.reset());
+
   test('Событие загрузки выдаёт loading и список устройств', () async {
-    final bloc = DevicesBloc();
+    final bloc = DevicesBloc(FakeDevicesRepository());
     addTearDown(bloc.close);
     expect(bloc.state, isA<DevicesInitial>());
     final result = expectLater(
