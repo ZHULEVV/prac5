@@ -4,6 +4,7 @@ import '../models/app_user.dart';
 import '../widgets/primary_button.dart';
 import '../widgets/text_field.dart';
 import '../routes.dart';
+import '../theme/theme_toggle_action.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -60,10 +61,13 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
       body: SafeArea(
         child: Column(
           children: [
+            const Align(
+              alignment: Alignment.centerRight,
+              child: ThemeToggleAction(),
+            ),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.all(24),
@@ -72,7 +76,7 @@ class _LoginPageState extends State<LoginPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const SizedBox(height: 40),
+                      const SizedBox(height: 16),
                       const Text(
                         'Добро пожаловать!\n'
                         'Войдите в свой аккаунт\n'
@@ -111,7 +115,7 @@ class _LoginPageState extends State<LoginPage> {
                           },
                           child: const Text(
                             'Забыли пароль?',
-                            style: TextStyle(color: Colors.black, fontSize: 12),
+                            style: TextStyle(fontSize: 12),
                           ),
                         ),
                       ),

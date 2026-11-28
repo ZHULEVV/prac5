@@ -11,9 +11,6 @@ class PrimaryButton extends StatelessWidget {
     return ElevatedButton(
       onPressed: onPressed,
       style: ElevatedButton.styleFrom(
-        backgroundColor: Colors.black,
-        foregroundColor: Colors.white,
-        shape: const StadiumBorder(),
         padding: const EdgeInsets.symmetric(horizontal: 48, vertical: 14),
       ),
       child: Text(

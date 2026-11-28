@@ -4,6 +4,7 @@ import '../models/app_user.dart';
 import '../widgets/primary_button.dart';
 import '../widgets/text_field.dart';
 import '../routes.dart';
+import '../theme/theme_toggle_action.dart';
 import '../widgets/app_nav_bar.dart';
 
 class ProfilePage extends StatefulWidget {
@@ -45,16 +46,14 @@ class _ProfilePageState extends State<ProfilePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
         centerTitle: true,
         automaticallyImplyLeading: false,
         title: const Text(
           'Профиль',
           style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
         ),
+        actions: const [ThemeToggleAction()],
       ),
       bottomNavigationBar: const AppNavBar(selectedIndex: 1),
       body: SingleChildScrollView(
@@ -70,19 +69,21 @@ class _ProfilePageState extends State<ProfilePage> {
                     width: 110,
                     height: 110,
                     decoration: BoxDecoration(
-                      color: Colors.grey.shade300,
+                      color: Theme.of(context)
+                          .colorScheme
+                          .surfaceContainerHighest,
                       borderRadius: BorderRadius.circular(24),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.person,
                       size: 64,
-                      color: Colors.grey,
+                      color: Theme.of(context).colorScheme.outline,
                     ),
                   ),
-                  const Icon(
+                  Icon(
                     Icons.photo_camera_outlined,
                     size: 32,
-                    color: Colors.black54,
+                    color: Theme.of(context).colorScheme.onSurface,
                   ),
                 ],
               ),
@@ -132,10 +133,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     (_) => false,
                   );
                 },
-                child: const Text(
-                  'Выйти из аккаунта',
-                  style: TextStyle(color: Colors.black),
-                ),
+                child: const Text('Выйти из аккаунта'),
               ),
             ],
           ),

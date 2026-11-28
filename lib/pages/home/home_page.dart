@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'bloc/devices_bloc.dart';
 import '../../models/device_item.dart';
 import '../../routes.dart';
+import '../../theme/theme_toggle_action.dart';
 import '../../widgets/app_nav_bar.dart';
 
 class HomePage extends StatelessWidget {
@@ -25,7 +26,7 @@ class HomePage extends StatelessWidget {
         side: const BorderSide(color: Colors.grey),
       ),
       child: ListTile(
-        leading: Icon(device.icon, color: Colors.blueGrey),
+        leading: Icon(device.icon),
         title: Text(device.title),
         subtitle: Text(device.description),
         trailing: const Icon(
@@ -57,7 +58,7 @@ class HomePage extends StatelessWidget {
           style: TextStyle(fontFamily: 'Pacifico', fontSize: 24),
         ),
         centerTitle: true,
-        backgroundColor: Colors.lightGreen,
+        actions: const [ThemeToggleAction()],
       ),
       bottomNavigationBar: const AppNavBar(selectedIndex: 0),
       body: BlocBuilder<DevicesBloc, DevicesState>(

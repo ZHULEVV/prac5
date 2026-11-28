@@ -9,6 +9,8 @@ import 'package:prac5/pages/detail_page.dart';
 import 'package:prac5/pages/home/bloc/devices_bloc.dart';
 import 'package:prac5/pages/home/home_page.dart';
 import 'package:prac5/routes.dart';
+import 'package:prac5/theme/theme_cubit.dart';
+import 'package:prac5/theme/theme_toggle_action.dart';
 
 const devices = [
   DeviceItem(
@@ -76,8 +78,11 @@ void main() {
     addTearDown(bloc.close);
     await tester.pumpWidget(
       MaterialApp(
-        home: BlocProvider<DevicesBloc>.value(
-          value: bloc,
+        home: MultiBlocProvider(
+          providers: [
+            BlocProvider(create: (_) => ThemeCubit()),
+            BlocProvider<DevicesBloc>.value(value: bloc),
+          ],
           child: const HomePage(),
         ),
       ),
@@ -92,6 +97,34 @@ void main() {
     bloc.show(const DevicesLoaded([]));
     await tester.pump();
     expect(find.text('Список пуст'), findsOneWidget);
+  });
+
+  test('ThemeCubit переключает светлую и тёмную тему', () {
+    final cubit = ThemeCubit();
+    addTearDown(cubit.close);
+    expect(cubit.state, ThemeMode.light);
+    cubit.toggleTheme();
+    expect(cubit.state, ThemeMode.dark);
+    cubit.toggleTheme();
+    expect(cubit.state, ThemeMode.light);
+  });
+
+  testWidgets('Кнопка в AppBar меняет тему приложения', (tester) async {
+    await tester.pumpWidget(const MyApp());
+    await tester.pump(const Duration(seconds: 4));
+    await tester.pumpAndSettle();
+    final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+    navigator.pushReplacementNamed(Routes.home);
+    await tester.pumpAndSettle();
+    MaterialApp app() => tester.widget(find.byType(MaterialApp));
+    expect(app().themeMode, ThemeMode.light);
+    expect(find.byIcon(Icons.dark_mode), findsOneWidget);
+    await tester.tap(find.byType(ThemeToggleAction));
+    await tester.pumpAndSettle();
+    expect(app().themeMode, ThemeMode.dark);
+    expect(find.byIcon(Icons.light_mode), findsOneWidget);
+    final context = tester.element(find.byType(HomePage));
+    expect(Theme.of(context).brightness, Brightness.dark);
   });
 
   for (final width in [390.0, 900.0]) {

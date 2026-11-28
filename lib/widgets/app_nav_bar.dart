@@ -16,8 +16,6 @@ class AppNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return NavigationBar(
-      backgroundColor: Colors.lightGreen.shade100,
-      indicatorColor: Colors.lightGreen.shade300,
       labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
       selectedIndex: selectedIndex,
       onDestinationSelected: (index) => _onSelected(context, index),

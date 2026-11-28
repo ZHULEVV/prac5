@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/device_item.dart';
+import '../theme/theme_toggle_action.dart';
 import '../widgets/app_nav_bar.dart';
 
 class DetailPage extends StatelessWidget {
@@ -17,7 +18,7 @@ class DetailPage extends StatelessWidget {
           style: const TextStyle(fontFamily: 'Pacifico', fontSize: 24),
         ),
         centerTitle: true,
-        backgroundColor: Colors.lightGreen,
+        actions: const [ThemeToggleAction()],
       ),
       bottomNavigationBar: const AppNavBar(selectedIndex: 0),
       body: SingleChildScrollView(

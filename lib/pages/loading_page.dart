@@ -22,7 +22,6 @@ class _LoadingPageState extends State<LoadingPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -32,7 +31,10 @@ class _LoadingPageState extends State<LoadingPage> {
               height: 120,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(color: Colors.black, width: 3),
+                border: Border.all(
+                  color: Theme.of(context).colorScheme.onSurface,
+                  width: 3,
+                ),
               ),
               child: const Icon(Icons.devices, size: 60),
             ),

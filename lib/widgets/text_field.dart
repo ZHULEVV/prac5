@@ -88,6 +88,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
 
   @override
   Widget build(BuildContext context) {
+    final color = Theme.of(context).colorScheme.onSurface;
     return TextFormField(
       controller: widget.controller,
       obscureText: _isPassword && _hidePassword,
@@ -101,8 +102,8 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
       decoration: InputDecoration(
         labelText: widget.labelText,
         hintText: widget.hintText,
-        labelStyle: const TextStyle(color: Colors.black54),
-        floatingLabelStyle: const TextStyle(color: Colors.black),
+        labelStyle: TextStyle(color: color.withValues(alpha: 0.6)),
+        floatingLabelStyle: TextStyle(color: color),
         prefixIcon: widget.prefixIcon,
         suffixIcon: _isPassword
             ? ExcludeFocus(
@@ -119,8 +120,8 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
           horizontal: 16,
           vertical: 16,
         ),
-        enabledBorder: _border(Colors.black, 1.5),
-        focusedBorder: _border(Colors.black, 2.5),
+        enabledBorder: _border(color, 1.5),
+        focusedBorder: _border(color, 2.5),
         errorBorder: _border(Colors.red, 1.5),
         focusedErrorBorder: _border(Colors.red, 2.5),
       ),
